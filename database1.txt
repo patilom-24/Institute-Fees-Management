@@ -1,0 +1,21 @@
+CREATE TABLE fee_accountant (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(4000) NOT NULL, 
+    email VARCHAR(4000) NOT NULL, 
+    password VARCHAR(4000) NOT NULL, 
+    address VARCHAR(4000),
+    contact VARCHAR(4000)
+);
+
+CREATE TABLE fee_student (
+    rollno SERIAL PRIMARY KEY,                      -- Auto-incrementing roll number
+    name VARCHAR(255) NOT NULL,                      -- Student's name (required)
+    email VARCHAR(255) NOT NULL,                     -- Student's email (required)
+    sex VARCHAR(10) NOT NULL,                        -- Gender of the student (required)
+    course VARCHAR(50) NOT NULL,                     -- Course name (required)
+    fee INTEGER NOT NULL,                            -- Total fee amount (required)
+    paid INTEGER NOT NULL,                           -- Amount paid (required)
+    due INTEGER NOT NULL,                            -- Amount due (required)
+    address TEXT,                                    -- Student's address (optional)
+    contact VARCHAR(20),                             -- Contact number (optional)
+    registration_date DATE DEFAULT CURRENT_DATE      -- Date of registration (optional, defaults to current d

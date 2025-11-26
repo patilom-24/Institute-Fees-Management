@@ -1,0 +1,67 @@
+/* Style for the summary container */
+.summary-container {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+}
+
+.summary-item {
+    font-weight: bold;
+    color: #333;
+    padding: 5px 10px;
+    background-color: #e9ecef;
+    border-radius: 5px;
+    display: inline-block;
+    margin-right: 20px;
+}
+
+/* Style for the table */
+.table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+.table-bordered {
+    border: 1px solid #dee2e6;
+}
+
+.table-striped tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+.table th, .table td {
+    padding: 8px 12px;
+    text-align: left;
+    border: 1px solid #dee2e6;
+}
+
+.table th {
+    background-color: #007bff;
+    color: white;
+}
+
+.table td a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.table td a:hover {
+    text-decoration: underline;
+}
+
+/* Ensure the summary container fits well on small screens */
+@media (max-width: 767px) {
+    .summary-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .summary-item {
+        margin-bottom: 10px;
+    }
+}

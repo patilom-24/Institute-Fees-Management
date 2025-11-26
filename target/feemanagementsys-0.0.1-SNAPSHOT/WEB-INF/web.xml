@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app 
+    xmlns="https://jakarta.ee/xml/ns/jakartaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+    version="5.0"
+>
+<servlet>
+		<servlet-name>AddStudent</servlet-name>
+		<servlet-class>com.om.servlets.AddStudent</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AddStudent</servlet-name>
+		<url-pattern>/AddStudent</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>AddStudentForm</servlet-name>
+		<servlet-class>com.om.servlets.AddStudentForm</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AddStudentForm</servlet-name>
+		<url-pattern>/AddStudentForm</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>AdminLogin</servlet-name>
+		<servlet-class>com.om.servlets.AdminLogin</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AdminLogin</servlet-name>
+		<url-pattern>/AdminLogin</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>AccountantLogin</servlet-name>
+		<servlet-class>com.om.servlets.AccountantLogin</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AccountantLogin</servlet-name>
+		<url-pattern>/AccountantLogin</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>AddAccountant</servlet-name>
+		<servlet-class>com.om.servlets.AddAccountant</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AddAccountant</servlet-name>
+		<url-pattern>/AddAccountant</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>AddAccountantForm</servlet-name>
+		<servlet-class>com.om.servlets.AddAccountantForm</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AddAccountantForm</servlet-name>
+		<url-pattern>/AddAccountantForm</url-pattern>
+	</servlet-mapping>
+
+<servlet>
+		<servlet-name>DeleteAccountant</servlet-name>
+		<servlet-class>com.om.servlets.DeleteAccountant</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>DeleteAccountant</servlet-name>
+		<url-pattern>/DeleteAccountant</url-pattern>
+	</servlet-mapping>
+
+<servlet>
+		<servlet-name>DeleteStudent</servlet-name>
+		<servlet-class>com.om.servlets.DeleteStudent</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>DeleteStudent</servlet-name>
+		<url-pattern>/DeleteStudent</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>DueFee</servlet-name>
+		<servlet-class>com.om.servlets.DueFee</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>DueFee</servlet-name>
+		<url-pattern>/DueFee</url-pattern>
+	</servlet-mapping>
+	
+	
+	<servlet>
+		<servlet-name>EditAccountant</servlet-name>
+		<servlet-class>com.om.servlets.EditAccountant</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>EditAccountant</servlet-name>
+		<url-pattern>/EditAccountant</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>EditAccountantForm</servlet-name>
+		<servlet-class>com.om.servlets.EditAccountantForm</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>EditAccountantForm</servlet-name>
+		<url-pattern>/EditAccountantForm</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>EditStudent</servlet-name>
+		<servlet-class>com.om.servlets.EditStudent</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>EditStudent</servlet-name>
+		<url-pattern>/EditStudent</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>EditStudentForm</servlet-name>
+		<servlet-class>com.om.servlets.EditStudentForm</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>EditStudentForm</servlet-name>
+		<url-pattern>/EditStudentForm</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>LogoutAccountant</servlet-name>
+		<servlet-class>com.om.servlets.LogoutAccountant</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>LogoutAccountant</servlet-name>
+		<url-pattern>/LogoutAccountant</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>LogoutAdmin</servlet-name>
+		<servlet-class>com.om.servlets.LogoutAdmin</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>LogoutAdmin</servlet-name>
+		<url-pattern>/LogoutAdmin</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>SearchStudent</servlet-name>
+		<servlet-class>com.om.servlets.SearchStudent</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>SearchStudent</servlet-name>
+		<url-pattern>/SearchStudent</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>SearchStudentForm</servlet-name>
+		<servlet-class>com.om.servlets.SearchStudentForm</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>SearchStudentForm</servlet-name>
+		<url-pattern>/SearchStudentForm</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>ViewAccountant</servlet-name>
+		<servlet-class>com.om.servlets.ViewAccountant</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>ViewAccountant</servlet-name>
+		<url-pattern>/ViewAccountant</url-pattern>
+	</servlet-mapping>
+	
+	<servlet>
+		<servlet-name>ViewStudent</servlet-name>
+		<servlet-class>com.om.servlets.ViewStudent</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>ViewStudent</servlet-name>
+		<url-pattern>/ViewStudent</url-pattern>
+	</servlet-mapping>
+
+</web-app>

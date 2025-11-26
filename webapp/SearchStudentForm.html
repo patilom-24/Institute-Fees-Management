@@ -1,0 +1,55 @@
+<h1>Search Student Form</h1>
+<form name="searchForm" action="SearchStudent" method="post" onsubmit="return validateForm()">
+  <table>
+    <!-- Search by Rollno -->
+    <tr>
+      <td>Rollno:</td>
+      <td><input type="number" name="rollno" placeholder="Enter Rollno" /></td>
+    </tr>
+    
+    <!-- Search by Name -->
+    <tr>
+      <td>Name:</td>
+      <td><input type="text" name="name" placeholder="Enter Name" /></td>
+    </tr>
+    
+    <!-- Search by Course -->
+    <tr>
+      <td>Course:</td>
+      <td>
+        <select name="course">
+          <option value="">Select Course</option>
+          <option value="Java">Java</option>
+          <option value="Adv.java">Advance Java</option>
+          <option value="C">C-Programing</option>
+          <option value="Adv.C">Advance C-Programing</option>
+          <option value="DSA">DSA</option>
+          <option value="Maths">Mathematics</option>
+          <option value="C++">C++</option>
+          <option value="Python">Python</option>
+        </select>
+      </td>
+    </tr>
+    
+    <!-- Submit Button -->
+    <tr>
+      <td colspan="2" align="center">
+        <input type="submit" value="Search Student" />
+      </td>
+    </tr>
+  </table>
+</form>
+
+<script>
+  function validateForm() {
+    var rollno = document.forms["searchForm"]["rollno"].value;
+    var name = document.forms["searchForm"]["name"].value;
+    var course = document.forms["searchForm"]["course"].value;
+    
+    if (rollno == "" && name == "" && course == "") {
+      alert("Please enter at least one search criterion.");
+      return false;
+    }
+    return true;
+  }
+</script>

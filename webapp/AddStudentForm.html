@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student Form</title>
+  <style>
+    /* Basic styling */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+
+    table {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background-color: white;
+      padding: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    td {
+      padding: 8px;
+    }
+
+    label {
+      font-size: 14px;
+    }
+
+    input[type="text"], input[type="email"], input[type="number"], textarea, select {
+      padding: 8px;
+      margin: 5px 0;
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type="radio"] {
+      margin-right: 5px;
+    }
+
+    input[type="submit"] {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    .courses label {
+      display: inline-block;
+      margin-right: 20px;
+      cursor: pointer;
+    }
+
+    .courses label {
+      user-select: none;
+    }
+
+    @media (max-width: 600px) {
+      table {
+        width: 100%;
+      }
+
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      label {
+        font-size: 14px;
+      }
+
+      input[type="submit"] {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Add Student Form</h1>
+  <form action="AddStudent" method="post" id="studentForm">
+    <table>
+      <tr>
+        <td><label for="name">Name:</label></td>
+        <td><input type="text" id="name" name="name" required/></td>
+      </tr>
+      <tr>
+        <td><label for="email">Email:</label></td>
+        <td><input type="email" id="email" name="email" required/></td>
+      </tr>
+      <tr>
+         <td><label>Gender:</label></td>
+        <td>
+          <label><input type="radio" name="sex" value="male" required /> Male</label>
+          <label><input type="radio" name="sex" value="female" required /> Female</label>
+        </td>
+      </tr>
+      <tr>
+        <td><label>Courses:</label></td>
+        <td class="courses">
+          <label><input type="checkbox" name="course[]" value="Java" /> Java</label>
+          <label><input type="checkbox" name="course[]" value="Adv.java" /> Advance Java</label>
+          <label><input type="checkbox" name="course[]" value="C" /> C-Programing</label>
+          <label><input type="checkbox" name="course[]" value="Adv.C" /> Advance C-Programing</label>
+          <label><input type="checkbox" name="course[]" value="DSA" /> DSA</label>
+          <label><input type="checkbox" name="course[]" value="Mathematics" /> Mathematics</label>
+          <label><input type="checkbox" name="course[]" value="C++" /> C++</label>
+          <label><input type="checkbox" name="course[]" value="Python" /> Python</label>
+        </td>
+      </tr>
+      <tr>
+        <td><label for="fee">Fee:</label></td>
+        <td><input type="number" id="fee" name="fee" min="0" required/></td>
+      </tr>
+      <tr>
+        <td><label for="paid">Paid:</label></td>
+        <td><input type="number" id="paid" name="paid" min="0" required/></td>
+      </tr>
+      <tr>
+        <td><label for="due">Due:</label></td>
+        <td><input type="number" id="due" name="due" min="0" required readonly/></td>
+      </tr>
+      <tr>
+        <td><label for="address">Address:</label></td>
+        <td><textarea id="address" name="address" style="width:100%; height:100px;" required></textarea></td>
+      </tr>
+      <tr>
+      <td><label for="contact">Contact No:</label></td>
+        <td><input type="text" id="contact" name="contact" pattern="^\d{10}$" required placeholder="10-digit mobile number" maxlength="10"/></td>
+      <tr>
+        <td colspan="2" align="center">
+          <input type="submit" value="Save Student"/>
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <script>
+    // Function to update the due fee automatically
+    function updateDue() {
+      const fee = parseFloat(document.getElementById('fee').value);
+      const paid = parseFloat(document.getElementById('paid').value);
+
+      if (!isNaN(fee) && !isNaN(paid)) {
+        const due = fee - paid;
+        document.getElementById('due').value = due >= 0 ? due : 0;  // Ensure due is not negative
+      }
+    }
+
+    // Event listeners to update due fee when fee or paid is changed
+    document.getElementById('fee').addEventListener('input', updateDue);
+    document.getElementById('paid').addEventListener('input', updateDue);
+
+    // Ensure Paid Fee is not greater than Fee
+    function validatePaidFee() {
+      const fee = parseFloat(document.getElementById('fee').value);
+      const paid = parseFloat(document.getElementById('paid').value);
+
+      if (paid > fee) {
+        alert("Paid amount cannot be greater than the total fee.");
+        document.getElementById('paid').value = fee; // Set paid to the fee value if it's greater
+        updateDue(); // Recalculate due after adjustment
+      }
+    }
+
+    // Listen to changes on the 'paid' field to validate it
+    document.getElementById('paid').addEventListener('input', validatePaidFee);
+
+    // Client-side validation before submitting
+    document.getElementById('studentForm').addEventListener('submit', function(event) {
+      const fee = parseFloat(document.getElementById('fee').value);
+      const paid = parseFloat(document.getElementById('paid').value);
+      const due = parseFloat(document.getElementById('due').value);
+
+      // Ensure paid + due is not greater than fee
+      if (paid + due > fee) {
+        alert("The sum of paid and due cannot exceed the total fee.");
+        event.preventDefault(); // Prevent form submission
+      }
+
+      // Check that at least one course is selected
+      const courses = document.querySelectorAll('input[name="course[]"]:checked');
+      if (courses.length === 0) {
+        alert("Please select at least one course.");
+        event.preventDefault(); // Prevent form submission
+      }
+    });
+  </script>
+
+</body>
+</html>
